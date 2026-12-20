@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172b">
+<title>Тактильный куб — Thomas Edison Pitch</title>
+<style>
+:root{--bg:#0b1020;--panel:#151e35;--panel2:#1c2945;--text:#f4f7ff;--muted:#aab6d0;--cyan:#54e1e6;--yellow:#ffd166;--pink:#ff7b9c;--line:#344361;--scale:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 5%,#1d3557 0,transparent 28%),var(--bg);color:var(--text);font:calc(16px * var(--scale))/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+body.high{--bg:#000;--panel:#080808;--panel2:#151515;--text:#fff;--muted:#eee;--line:#fff;--cyan:#00ffff;--yellow:#ffff00}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:15px}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.94rem}nav a:hover{color:var(--cyan)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tool,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font:inherit;cursor:pointer}.tool:hover,button:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.hero{padding:62px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem}.hero h1{font-size:clamp(2.6rem,6vw,5.3rem);line-height:.99;letter-spacing:-.055em;margin:15px 0 22px}.hero h1 em{font-style:normal;color:var(--yellow)}.lead{font-size:1.2rem;color:var(--muted);max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.primary{background:var(--cyan);color:#07121d;border-color:var(--cyan);font-weight:900}.ghost{background:transparent}.mascot-card{background:linear-gradient(145deg,#202f50,#121a2d);border:1px solid var(--line);border-radius:28px;padding:25px;text-align:center;box-shadow:0 24px 70px #0005}.mascot{width:min(260px,80%);margin:0 auto 10px;display:block}.mascot-card h3{margin:8px 0 3px;font-size:1.4rem}.mascot-card p{color:var(--muted);margin:0}.tag{display:inline-block;background:#54e1e61b;color:var(--cyan);border:1px solid #54e1e655;border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:800}
+section{padding:66px 0;border-top:1px solid #ffffff12}.section-head{max-width:720px;margin-bottom:30px}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:10px 0}.section-head p{color:var(--muted);font-size:1.08rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.card h3{margin:7px 0}.card p{color:var(--muted);margin-bottom:0}.num{font-size:1.7rem;color:var(--yellow);font-weight:900}.problem{display:grid;grid-template-columns:1fr 1fr;gap:18px}.problem .card{padding:28px}.problem strong{color:var(--cyan)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.cube-stage{background:linear-gradient(145deg,#1b2945,#10182b);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:320px;display:grid;place-items:center}.cube{display:grid;grid-template-columns:repeat(3,76px);gap:7px;transform:rotate(-7deg)}.sticker{width:76px;height:76px;border:3px solid #0a1020;border-radius:13px;display:grid;place-items:center;font-size:1.45rem;font-weight:900;color:#111;box-shadow:inset 0 0 0 2px #ffffff35;cursor:pointer;transition:.18s}.sticker:focus{outline:4px solid white;outline-offset:3px}.sticker small{font-size:.62rem;display:block}.s0{background:#ffdf57}.s1{background:#f36b6b}.s2{background:#66d5a5}.s3{background:#71a9ff}.s4{background:#f6f6f6}.s5{background:#bd8cff}
+.demo-controls{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.demo-controls button{font-weight:750}.demo-note{background:#54e1e615;border-left:4px solid var(--cyan);padding:14px 16px;border-radius:8px;color:var(--muted);margin-top:16px}
+.steps{counter-reset:step}.step{display:flex;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.step:before{counter-increment:step;content:counter(step);flex:0 0 38px;height:38px;border-radius:12px;background:var(--yellow);color:#161616;display:grid;place-items:center;font-weight:900}.step p{margin:4px 0 0;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.person{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;text-align:center}.avatar{width:52px;height:52px;border-radius:16px;background:var(--panel2);display:grid;place-items:center;font-size:1.5rem;margin:0 auto 9px}.person small{color:var(--muted)}
+.cta{background:linear-gradient(120deg,#15364a,#24264a);border:1px solid #3b627b;border-radius:28px;padding:34px;display:flex;justify-content:space-between;gap:20px;align-items:center}.cta h2{font-size:2rem;margin:0 0 8px}.cta p{color:var(--muted);margin:0}.footer{padding:30px 0;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.chat{position:fixed;right:20px;bottom:20px;z-index:5}.chat button{border-radius:99px;background:var(--yellow);color:#111;border:0;font-weight:900;box-shadow:0 8px 30px #0007}.bubble{position:fixed;right:20px;bottom:84px;width:min(330px,calc(100vw - 40px));background:var(--panel);border:1px solid var(--cyan);border-radius:18px;padding:18px;box-shadow:0 15px 50px #0008;display:none}.bubble.open{display:block}.bubble p{color:var(--muted)}.bubble button{padding:7px 10px}
+@media(max-width:800px){.hero,.demo,.problem{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero{padding-top:38px}.cube{grid-template-columns:repeat(3, min(22vw,76px));gap:5px}.sticker{width:min(22vw,76px);height:min(22vw,76px)}.cta{display:block}.cta button{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">TED <span>×</span> TACTILE CUBE</div>
+  <nav><a href="#idea">Идея</a><a href="#demo">Интерактив</a><a href="#how">Как работает</a><a href="#team">Команда</a></nav>
+  <div class="tools"><button class="tool" id="contrast" aria-pressed="false">◐ Контраст</button><button class="tool" id="font">A+ Текст</button></div>
+</header>
+<main>
+<div class="wrap hero">
+ <div><div class="eyebrow">Thomas Edison Pitch · проект команды</div>
+  <h1>Кубик Рубика,<br><em>который можно</em><br>почувствовать.</h1>
+  <p class="lead">Мы переосмысливаем головоломку, чтобы незрячие и слабовидящие люди могли собирать её самостоятельно — на ощупь, с понятными подсказками и звуковой поддержкой.</p>
+  <div class="actions"><a href="#demo"><button class="primary">Попробовать демо ↓</button></a><a href="#idea"><button class="ghost">Узнать о проекте</button></a></div>
+ </div>
+ <aside class="mascot-card">
+  <svg class="mascot" viewBox="0 0 260 250" role="img" aria-label="Эдди — дружелюбный робот-кубик с рельефными гранями">
+   <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#54e1e6"/><stop offset="1" stop-color="#5a8cff"/></linearGradient></defs>
+   <path d="M130 12 225 65 130 118 35 65Z" fill="#ffd166" stroke="#10172b" stroke-width="7"/>
+   <path d="M35 65 130 118 130 230 35 177Z" fill="url(#g)" stroke="#10172b" stroke-width="7"/>
+   <path d="M225 65 130 118 130 230 225 177Z" fill="#ff7b9c" stroke="#10172b" stroke-width="7"/>
+   <path d="M62 83 105 107M62 112 105 136M62 141 105 165" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+   <path d="M154 139h13m24 0h13" stroke="#10172b" stroke-width="8" stroke-linecap="round"/>
+   <path d="M168 167q15 14 30 0" fill="none" stroke="#10172b" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="82" cy="48" r="7" fill="#10172b"/><circle cx="178" cy="48" r="7" fill="#10172b"/>
+   <path d="M130 12V0" stroke="#54e1e6" stroke-width="6"/><circle cx="130" cy="0" r="8" fill="#ffd166"/>
+   <path d="M25 120 5 108M235 120l20-12" stroke="#54e1e6" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <span class="tag">Знакомьтесь: Эдди</span><h3>Твой проводник в мире головоломок</h3><p>Я объясню идею, покажу демо и помогу понять, как работает наш кубик.</p>
+ </aside>
+</div>
+
+<section id="idea"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Наша идея</div><h2>Игра должна быть доступна каждому.</h2><p>Обычный кубик Рубика в основном опирается на цвет. Мы хотим добавить второй способ получать информацию — через прикосновение и звук.</p></div>
+ <div class="problem">
+  <article class="card"><div class="num">01 / Проблема</div><h3>Цвета не всегда помогают</h3><p>Незрячему человеку трудно различать грани обычного кубика и понимать, куда перемещать элементы.</p></article>
+  <article class="card"><div class="num">02 / Решение</div><h3>Форма + тактильность + звук</h3><p>Разные рельефные метки на клетках, обозначения шрифтом Брайля и голосовые подсказки могут сделать сборку понятнее.</p></article>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card"><div class="num">⌁</div><h3>Рельефные символы</h3><p>У каждой стороны и клетки — своя тактильная метка, которую можно распознать пальцами.</p></article>
+  <article class="card"><div class="num">⠿</div><h3>Шрифт Брайля</h3><p>Тактильные обозначения помогают ориентироваться без необходимости видеть цвет.</p></article>
+  <article class="card"><div class="num">♫</div><h3>Голосовой помощник</h3><p>Звуковые инструкции объясняют действия и подтверждают выбранный шаг.</p></article>
+ </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Попробуй сам</div><h2>Интерактивная грань</h2><p>Нажми на клетку: Эдди назовёт её условную метку. Это демонстрация принципа тактильных обозначений, а не готовая модель физического кубика.</p></div>
+ <div class="demo">
+  <div class="cube-stage"><div class="cube" id="cube" aria-label="Интерактивная грань кубика">
+   <button class="sticker s0" data-name="Солнце" data-mark="точка">●<small>точка</small></button>
+   <button class="sticker s1" data-name="Огонь" data-mark="полосы">Ⅱ<small>полосы</small></button>
+   <button class="sticker s2" data-name="Лист" data-mark="волна">≈<small>волна</small></button>
+   <button class="sticker s3" data-name="Вода" data-mark="крест">＋<small>крест</small></button>
+   <button class="sticker s4" data-name="Снег" data-mark="круг">○<small>круг</small></button>
+   <button class="sticker s5" data-name="Космос" data-mark="звезда">✦<small>звезда</small></button>
+   <button class="sticker s2" data-name="Лист" data-mark="волна">≈<small>волна</small></button>
+   <button class="sticker s0" data-name="Солнце" data-mark="точка">●<small>точка</small></button>
+   <button class="sticker s4" data-name="Снег" data-mark="круг">○<small>круг</small></button>
+  </div></div>
+  <div><span class="tag">Демо-помощник Эдди</span><h3 id="demoTitle">Выбери любую клетку</h3><p id="demoText" style="color:var(--muted)">Каждой клетке соответствует не только цвет, но и отдельная метка. Нажми на неё, чтобы услышать описание.</p>
+   <div class="demo-controls"><button class="primary" id="speak">🔊 Озвучить пример</button><button id="shuffle">⤨ Перемешать метки</button><button id="reset">↺ Сбросить</button></div>
+   <div class="demo-note" id="live" aria-live="polite">Подсказка: можно включить озвучивание кнопкой или выбрать клетку.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Как это может работать</div><h2>От прикосновения к следующему шагу.</h2><p>Наш план разработки прототипа — сделать взаимодействие простым и предсказуемым.</p></div>
+ <div class="grid">
+  <article class="card"><div class="num">01</div><h3>Почувствуй</h3><p>Пользователь находит рельефные символы на гранях и определяет их положение.</p></article>
+  <article class="card"><div class="num">02</div><h3>Узнай</h3><p>Приложение или встроенный аудиомодуль озвучивает состояние и выбранное действие.</p></article>
+  <article class="card"><div class="num">03</div><h3>Собери</h3><p>Пользователь получает короткие пошаговые подсказки и самостоятельно выполняет повороты.</p></article>
+ </div>
+ <div class="steps" style="margin-top:24px">
+  <div class="step"><div><b>Исследовать удобные обозначения</b><p>Проверить, какие рельефы легко различать кончиками пальцев.</p></div></div>
+  <div class="step"><div><b>Создать физический прототип</b><p>Подготовить сменные тактильные накладки и проверить, не мешают ли они вращению.</p></div></div>
+  <div class="step"><div><b>Провести тестирование с пользователями</b><p>Получить обратную связь от незрячих и слабовидящих людей и улучшить конструкцию.</p></div></div>
+ </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Наша команда</div><h2>Пять человек. Одна идея.</h2><p>Вместе мы исследуем, проектируем и создаём доступную головоломку.</p></div>
+ <div class="team">
+  <div class="person"><div class="avatar">🧑‍🏫</div><b>Андрей</b><br><small>Учитель · наставник</small></div>
+  <div class="person"><div class="avatar">🧩</div><b>Ваня</b><br><small>Идеи и прототип</small></div>
+  <div class="person"><div class="avatar">💻</div><b>Саша</b><br><small>Программирование</small></div>
+  <div class="person"><div class="avatar">🎨</div><b>Матвей</b><br><small>Дизайн и удобство</small></div>
+  <div class="person"><div class="avatar">🔊</div><b>Егор</b><br><small>Звук и тестирование</small></div>
+ </div>
+ <p style="color:var(--muted);margin-top:13px;font-size:.9rem">Роли участников — стартовое распределение для презентации; их можно поменять под реальные задачи команды.</p>
+</div></section>
+
+<section><div class="wrap"><div class="cta"><div><div class="eyebrow">Thomas Edison Pitch</div><h2>Давайте сделаем игру доступнее.</h2><p>Наша цель — чтобы удовольствие от решения головоломок не зависело от зрения.</p></div><button class="primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Показать демо</button></div></div></section>
+</main>
+<footer class="wrap footer"><span>© Команда Thomas Edison Pitch · Тактильный куб</span><span>Доступность — это возможность играть вместе.</span></footer>
+<div class="chat"><button id="mascotBtn" aria-expanded="false">🤖 Спросить Эдди</button></div>
+<div class="bubble" id="bubble" role="dialog" aria-label="Подсказка Эдди"><b>Привет! Я Эдди 👋</b><p id="mascotAnswer">Наш проект — идея кубика Рубика, который можно изучать на ощупь. Спроси меня, как он работает!</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-question="problem">В чём проблема?</button><button data-question="solution">Как мы решаем её?</button><button data-question="team">Кто в команде?</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+function say(text){$('#live').textContent=text;if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text));}}
+document.querySelectorAll('.sticker').forEach((b,i)=>b.addEventListener('click',()=>{const t=`Это метка «${b.dataset.mark}», условное название стороны — «${b.dataset.name}». На настоящем кубике такую метку можно будет распознавать пальцами.`;$('#demoTitle').textContent='Метка: '+b.dataset.mark;$('#demoText').textContent=t;say(t)}));
+$('#speak').onclick=()=>say('Привет! Я Эдди. У каждой клетки есть собственная рельефная метка. Найди её пальцами, а голосовой помощник подскажет, что делать дальше.');
+const original=[...document.querySelectorAll('.sticker')].map(b=>[b.className,b.innerHTML,b.dataset.name,b.dataset.mark]);
+$('#shuffle').onclick=()=>{const els=[...document.querySelectorAll('.sticker')],vals=els.map(b=>[b.className,b.innerHTML,b.dataset.name,b.dataset.mark]);for(let i=vals.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[vals[i],vals[j]]=[vals[j],vals[i]]}els.forEach((b,i)=>{[b.className,b.innerHTML,b.dataset.name,b.dataset.mark]=vals[i]});say('Метки перемешаны. Попробуй выбрать клетку и определить её на ощупь.')};
+$('#reset').onclick=()=>{document.querySelectorAll('.sticker').forEach((b,i)=>{[b.className,b.innerHTML,b.dataset.name,b.dataset.mark]=original[i]});$('#demoTitle').textContent='Выбери любую клетку';$('#demoText').textContent='Каждой клетке соответствует не только цвет, но и отдельная метка.';say('Исходное расположение восстановлено.')};
+$('#contrast').onclick=()=>{document.body.classList.toggle('high');$('#contrast').setAttribute('aria-pressed',document.body.classList.contains('high'))};
+let big=false;$('#font').onclick=()=>{big=!big;document.documentElement.style.setProperty('--scale',big?'1.18':'1');$('#font').textContent=big?'A− Текст':'A+ Текст'};
+$('#mascotBtn').onclick=()=>{$('#bubble').classList.toggle('open');$('#mascotBtn').setAttribute('aria-expanded',$('#bubble').classList.contains('open'))};
+const answers={problem:'Обычный кубик различают по цветам. Если человек не видит цвета, ему сложно понять, где какая сторона и как собирать головоломку.',solution:'Мы предлагаем добавить рельефные метки, обозначения Брайлем и голосовые подсказки. Так информацию можно получать на ощупь и на слух.',team:'Андрей — учитель и наставник. Ваня, Саша, Матвей и Егор работают над идеей, кодом, дизайном, звуком и тестированием.'};
+document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{const a=answers[b.dataset.question];$('#mascotAnswer').textContent=a;say(a)});
+</script>
+</body></html>
